@@ -68,11 +68,23 @@ Bei Alfred ist es andersherum gebaut:
   Alfreds Werkzeugen und über Telegram mit dem Nutzer.
 - **Frontend:** eigenes Fenster mit Karten (Bilder, Suche, Wetter) und Sprache.
 
-## Screenshot
+## Screenshots: vorher und jetzt
 
-![Alfred Weboberfläche](screenshots/alfred-ui.jpg)
+**Jetzt (Dezember 2026)**
 
-*Ältere Ansicht (Herbst 2026).*
+![Alfred neue Oberfläche](screenshots/alfred-ui-neu.jpg)
+
+**Vorher (Herbst 2026)**
+
+![Alfred alte Oberfläche](screenshots/alfred-ui.jpg)
+
+| | Vorher | Jetzt |
+|---|---|---|
+| Aufbau | Feste Spalten, Schrittanzeige | Freie Fläche, Karten erscheinen nur bei Bedarf |
+| Antworten | Text im Chat | Karten für Bilder, Wetter, Erinnerungen, Kalender |
+| Bedienung | Chatfenster immer offen | Ruhige Fläche, Chat und Sprache auf Abruf |
+| Freigaben | Nur im Dashboard | Im Fenster und per Telegram, kritische Aktionen nie automatisch |
+| Bildsuche | Feste Zahl im Text | Text nennt genau die Bilder, die wirklich laden |
 
 ---
 
