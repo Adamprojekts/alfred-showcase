@@ -17,17 +17,17 @@ Alfred entsteht seit **Ende Juni 2026**, also seit gut **5 Monaten**
 | Juni 2026 | Erster Ordner, erste Idee |
 | Juli 2026 | Alfred V2: Desktop-App, lokale Datenbank, Sprache, Telegram |
 | August 2026 | Umbau zum echten Agenten: das Sprachmodell wählt seine Werkzeuge selbst; neue Web-Oberfläche |
-| Oktober 2026 | Sicherheit: Schutz vor Befehlen in fremdem Text, Freigabe-Broker |
+| Oktober 2026 | Sicherheit: fremder Text löst keine Aktionen aus, Freigaben für Schreibendes |
 | November 2026 | Verbindung mit Hermes Agent als Gehirn |
 | Dezember 2026 | Freigaben per Knopf in Telegram und im Fenster, Kalender schreiben, Gmail lesen |
 
 ## Wie stark er gewachsen ist
 
-| | Alfred V2 (Juli 2026) | Alfred heute | Veränderung |
-|---|---|---|---|
-| Codezeilen (Python) | ca. 13.000 | ca. 20.300 | +56 % |
-| Automatische Tests | 396 | 1.386 | +250 % |
-| Werkzeuge, die die KI selbst nutzt | 0 | 49 | neu |
+| | Alfred V2 (Juli 2026) | Alfred heute (Dezember 2026) |
+|---|---|---|
+| Codezeilen (Python) | ca. 13.000 | ca. 54.000 |
+| Automatische Tests | 396 | über 1.400 |
+| Gespeicherte Arbeitsschritte (Commits) | wenige Dutzend | über 140 |
 
 | Fähigkeit | Alfred V2 | Alfred heute |
 |---|---|---|
@@ -37,7 +37,7 @@ Alfred entsteht seit **Ende Juni 2026**, also seit gut **5 Monaten**
 | Freigaben | Rückfrage per „Ja“ | echte Knöpfe (Einmal / Immer / Nein); getippter Text zählt nie |
 | Kalender | lesen | lesen, eintragen, ändern, löschen |
 | Mails | – | lesen (nur lesen) |
-| Sicherheit | einfache Regeln | Fremdtext-Schutz, Freigabe-Broker, Gesundheitsdaten bleiben lokal |
+| Sicherheit | einfache Regeln | Fremder Text löst nie Aktionen aus, Schreibendes nur mit Freigabe, sensible Daten bleiben lokal |
 
 ## Das Besondere: Alfred steuert Hermes, nicht umgekehrt
 
@@ -49,7 +49,7 @@ Bei Alfred ist es andersherum gebaut:
   Gehirn, das denkt, plant und lernt.
 - **Jedes Werkzeug läuft durch Alfreds eigenes Tor.** Hermes ruft Alfreds
   Werkzeuge über eine kleine MCP-Brücke auf. Ausgeführt wird in Alfreds
-  Prozess, mit seinem Freigabe-Broker und seinem Protokoll. Hermes kann nichts
+  Prozess, mit seinen Freigaben und seinem Protokoll. Hermes kann nichts
   an Alfred vorbei tun.
 - **Lesen geht sofort, Ändern nur mit Knopfdruck.** Jedes Werkzeug ist als
   lesend oder schreibend markiert. Für Schreibendes fragt das System per Knopf
@@ -63,7 +63,7 @@ Bei Alfred ist es andersherum gebaut:
 ## Architektur
 
 - **Körper (Alfred):** Python / FastAPI, SQLite, lokal. Werkzeuge,
-  Freigabe-Broker, Fremdtext-Schutz, Oberfläche.
+  Freigaben, Schutz vor fremden Anweisungen, Oberfläche.
 - **Gehirn (Hermes Agent):** Planung, Gedächtnis, Lernen; spricht über MCP mit
   Alfreds Werkzeugen und über Telegram mit dem Nutzer.
 - **Frontend:** eigenes Fenster mit Karten (Bilder, Suche, Wetter) und Sprache.
